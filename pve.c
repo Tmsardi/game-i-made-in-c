@@ -30,7 +30,7 @@ void PveLoop(jugador Player, enemy enemigo)
         switch(c){
             case('A'):
                 printw("Decidiste atacar.");
-                if(PveAttack(enemigo) == 1)
+                if(PveAttack(Player, enemigo) == 1)
                 return;
             break;
         }
@@ -45,13 +45,13 @@ void PveLoop(jugador Player, enemy enemigo)
 }
 
 
-int PveAttack(enemy enemigo)
+int PveAttack(jugador Player, enemy enemigo)
 {
     enemigo.vida--;
     
     switch(enemigo.vida) 
         case(0):
-            PveResult(1);
+            PveResult(1, Player);
             return 1;
 
 
@@ -64,7 +64,7 @@ int PveAttack(enemy enemigo)
 
 
 
-int PveResult(int Result)
+int PveResult(int Result, jugador Player)
 {
 
 
@@ -72,7 +72,7 @@ int PveResult(int Result)
     {
         case(1):
 
-            PveClean();
+            PveClean(Player);
             refresh();
             mvprintw(35, 100, "Haz Ganado");
             return 1;            
@@ -86,12 +86,15 @@ int PveResult(int Result)
 
 }
 
-void PveClean()
+void PveClean(jugador Player)
 {
 
     for(int i = 0; i < 39; i++)
     {
         mvprintw(i, 85, "                                                                 ");
+        rmEnemy(Player);
+
     }
+    
 
 }

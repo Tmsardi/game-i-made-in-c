@@ -14,6 +14,7 @@
         int vida;
         int class;
         int fnaf;
+        char* ascii;
     } enemy;
 
     typedef struct{
@@ -28,6 +29,13 @@
         size_t count;
         size_t capacity;
     } enemyTable;
+
+    typedef struct{
+        char* coord;    
+        size_t count;
+        size_t capacity;
+    } mapTable;
+
 
 
 // variables globales
@@ -58,23 +66,26 @@
     void MainLoop(jugador Player);
 
 
-    int Collision(jugador Player);
+    int Collision(int y, int x);
     void NewCollision(int y, int x);
     void rmCollision(int y, int x);
 
-    void enemyLoop(jugador Player);
     void NewEnemy(enemy enemigo);
     int encounter(jugador Player);
+    void enemyLoop(jugador Player);
+    void rmEnemy(jugador Player);
  
+    mapTable ReadMap();
+    void ImportMap(mapTable MapTable);
 
 
 // funciones de pve.c
 
     void startPve(int vs, jugador Player, enemy enemigo);
     void PveLoop(jugador Player, enemy enemigo);
-    int PveAttack(enemy enemigo);
-    int PveResult(int Result);
-    void PveClean();
+    int PveAttack(jugador Player, enemy enemigo);
+    int PveResult(int Result, jugador Player);
+    void PveClean(jugador Player);
 
 
 // funciones de Ent.c
